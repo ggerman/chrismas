@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Whose window?</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2219%22 r=%2211%22 fill=%22%23c8102e%22/%3E%3Crect x=%2213%22 y=%224%22 width=%226%22 height=%225%22 fill=%22%23e8b931%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#145a32,#0a2416);--onbg:#fff6e0;--card:light-dark(#fffdf6,#14301f);--ink:light-dark(#2b1510,#f7efd9);--soft:light-dark(#6e5a4e,#cdbf9f);--line:light-dark(#ecd49a,#35553f);--red:light-dark(#c8102e,#ff5a6c);--gold:#e8b931;--well:light-dark(#fff4d6,#1d3b29);--green:light-dark(#1e7b43,#5ccf8a);
+--goldg:linear-gradient(135deg,#fff4b0 0%,#f5cf55 22%,#b8860b 48%,#ffe58a 70%,#a87508 100%);--silverg:linear-gradient(135deg,#fff 0%,#dfe3e6 30%,#a3aab0 52%,#f4f6f7 75%,#b3b9be 100%);--redg:linear-gradient(180deg,#ec3a55 0%,#c8102e 55%,#8f0a20 100%)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh;background:radial-gradient(circle at 14px 14px,rgba(255,214,110,.28) 1.6px,transparent 2.2px) 0 0/30px 30px,var(--bg)}
+h1,h2,h3{font-family:"Mountains of Christmas",Georgia,serif;font-weight:700;line-height:1.05;margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:2px solid #f5cf55;border-radius:999px;min-height:44px;padding:9px 22px;font-weight:800;background:var(--redg);color:#fff8e8;box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 3px 0 #6d0718}
+button.ghost{background:var(--silverg);color:#2b1510;border-color:#cfd4d8;box-shadow:inset 0 2px 0 #fff,0 3px 0 #7d858c}
+button:disabled{opacity:.55;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1100px;margin:0 auto;padding-inline:16px}
+.view{position:relative;z-index:1}
+.card{background:var(--card);border:3px solid var(--gold);border-radius:24px;padding:20px;box-shadow:0 0 0 4px rgba(255,255,255,.12),0 18px 34px -20px #000}
+.card h2,.card h3{color:var(--red)}
+.muted{color:var(--soft)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#fx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+#fx i{position:absolute;top:-14px;border-radius:50%;background:#fff;box-shadow:0 0 6px rgba(255,255,255,.8);animation:fall linear infinite}
+#fx i.c{border-radius:2px;box-shadow:none;animation-iteration-count:1}
+#fx b{position:absolute;width:14px;height:14px;background:var(--goldg);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:tw 2.6s ease-in-out infinite}
+@keyframes fall{to{transform:translate3d(var(--dx),106vh,0) rotate(var(--r,0deg))}}
+@keyframes tw{0%,100%{transform:scale(.3);opacity:.2}50%{transform:scale(1);opacity:1}}
+header{position:relative;z-index:1;background:var(--redg);color:#fff8e8;padding-bottom:30px}
+header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:12px;background:repeating-linear-gradient(90deg,#f5cf55 0 6px,#fff 6px 9px,#c9ced3 9px 15px,#b8860b 15px 18px);clip-path:polygon(0 0,2% 100%,4% 0,6% 100%,8% 0,10% 100%,12% 0,14% 100%,16% 0,18% 100%,20% 0,22% 100%,24% 0,26% 100%,28% 0,30% 100%,32% 0,34% 100%,36% 0,38% 100%,40% 0,42% 100%,44% 0,46% 100%,48% 0,50% 100%,52% 0,54% 100%,56% 0,58% 100%,60% 0,62% 100%,64% 0,66% 100%,68% 0,70% 100%,72% 0,74% 100%,76% 0,78% 100%,80% 0,82% 100%,84% 0,86% 100%,88% 0,90% 100%,92% 0,94% 100%,96% 0,98% 100%,100% 0)}
+.baubles{display:block;width:100%;height:62px}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+header h1{font-size:clamp(46px,8vw,72px);background:var(--goldg);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #5e0614)}
+header p{margin:6px 0 0;font-size:17px;max-width:60ch;font-weight:600}
+.tools{display:flex;gap:8px;align-items:center}
+#note{position:relative;z-index:1;margin-top:14px;font-weight:800;color:var(--onbg)}
+</style>
+<div id="fx" aria-hidden="true"></div>
+<header>
+  <svg class="baubles" aria-hidden="true" width="100%" height="62">
+    <defs>
+      <radialGradient id="bR" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#ffb3bd"/><stop offset=".35" stop-color="#e0213f"/><stop offset="1" stop-color="#6d0718"/></radialGradient>
+      <radialGradient id="bG" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff6c2"/><stop offset=".35" stop-color="#f0c33c"/><stop offset="1" stop-color="#7a5306"/></radialGradient>
+      <radialGradient id="bE" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#b9f5cf"/><stop offset=".35" stop-color="#1f9a52"/><stop offset="1" stop-color="#0a3d1f"/></radialGradient>
+      <radialGradient id="bS" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#c3c9ce"/><stop offset="1" stop-color="#5b6268"/></radialGradient>
+      <pattern id="bp" width="240" height="62" patternUnits="userSpaceOnUse">
+        <path d="M0 6 Q60 26 120 6 Q180 26 240 6" fill="none" stroke="#f5cf55" stroke-width="2.5"/>
+        <line x1="30" y1="13" x2="30" y2="24" stroke="#f5cf55" stroke-width="1.5"/><rect x="26" y="22" width="8" height="5" rx="1" fill="#d9b44a"/><circle cx="30" cy="37" r="11" fill="url(#bR)"/>
+        <line x1="70" y1="17" x2="70" y2="32" stroke="#f5cf55" stroke-width="1.5"/><rect x="66" y="30" width="8" height="5" rx="1" fill="#d9b44a"/><circle cx="70" cy="46" r="12" fill="url(#bG)"/>
+        <line x1="100" y1="10" x2="100" y2="20" stroke="#f5cf55" stroke-width="1.5"/><rect x="96" y="18" width="8" height="5" rx="1" fill="#d9b44a"/><circle cx="100" cy="32" r="10" fill="url(#bS)"/>
+        <line x1="150" y1="10" x2="150" y2="22" stroke="#f5cf55" stroke-width="1.5"/><rect x="146" y="20" width="8" height="5" rx="1" fill="#d9b44a"/><circle cx="150" cy="35" r="11" fill="url(#bE)"/>
+        <line x1="185" y1="15" x2="185" y2="30" stroke="#f5cf55" stroke-width="1.5"/><rect x="181" y="28" width="8" height="5" rx="1" fill="#d9b44a"/><circle cx="185" cy="44" r="12" fill="url(#bR)"/>
+        <line x1="215" y1="12" x2="215" y2="22" stroke="#f5cf55" stroke-width="1.5"/><rect x="211" y="20" width="8" height="5" rx="1" fill="#d9b44a"/><circle cx="215" cy="33" r="9" fill="url(#bG)"/>
+      </pattern>
+    </defs>
+    <rect width="100%" height="62" fill="url(#bp)"/>
+  </svg>
+  <div class="wrap top">
+    <div>
+      <h1>Whose window?</h1>
+      <p>Everyone adds a photo of the view from their window. Then we guess whose is whose, one window at a time.</p>
+    </div>
+    
+  </div>
+</header>
+<p id="note" class="wrap" role="status" hidden></p>
+
+<style>
+#lobby{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:22px;padding-block:28px}
+#lobby .side{display:grid;gap:22px;align-content:start}
+@media(max-width:820px){#lobby{grid-template-columns:minmax(0,1fr)}}
+#lobby h2{font-size:36px}
+label.f,.f{display:block;font-weight:800;margin:16px 0 6px}
+input[type=text]{width:100%;font-size:16px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--well)}
+.drop{display:grid;place-items:center;width:100%;aspect-ratio:4/3;border:3px dashed var(--gold);border-radius:18px;background:var(--well);color:var(--ink);overflow:hidden;position:relative;text-align:center;padding:12px;font-weight:800;box-shadow:none}
+.drop.over{border-style:solid;background:var(--line)}
+.drop img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.drop small{display:block;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.chips li{display:flex;align-items:center;gap:8px;background:var(--goldg);color:#2b1510;border-radius:999px;padding:6px 8px 6px 14px;font-weight:800;box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
+.chips li.me{background:var(--redg);color:#fff8e8}
+.chips li span{font-weight:600;font-size:14px}
+.chips li:not(:has(button)){padding-right:14px}
+.chips button{min-height:34px;padding:2px 12px;background:var(--silverg);color:#2b1510;border-color:#cfd4d8;box-shadow:none}
+.host{background:var(--card);border-color:var(--red);border-style:dashed}
+.host p{margin:8px 0 0}
+select{min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--well);padding:6px 10px;font-size:16px}
+</style>
+<section id="lobby" class="wrap view">
+  <div class="card">
+    <h2>Join the game</h2>
+    <p class="muted">Add your name and a photo of the view from your window. Only the photo is shown during the game.</p>
+    <form id="joinForm" novalidate>
+      <label class="f" for="name">Your name</label>
+      <input id="name" type="text" maxlength="30" autocomplete="nickname">
+      <span class="f" id="photoLbl">Your window</span>
+      <button type="button" class="drop" id="drop" aria-describedby="photoLbl"><span id="dropTxt">Click or drop a photo here<small class="muted">JPG or PNG. Location data is removed.</small></span><img id="preview" alt="Your window photo" hidden></button>
+      <input id="file" type="file" accept="image/*" hidden>
+      <div class="row"><button id="joinBtn" type="submit">Join the game</button><span id="joinMsg" class="muted" role="status"></span></div>
+    </form>
+    <p id="noWrite" class="muted"></p>
+  </div>
+  <div class="side">
+    <div class="card">
+      <h2>Players <span id="count" class="muted"></span></h2>
+      <ul class="chips" id="players"></ul>
+      <p class="muted" id="playersEmpty">No one has joined yet.</p>
+    </div>
+    <div class="card host" id="claimHost" hidden>
+      <h3>No host yet</h3>
+      <p>The host starts the game and moves it along. Claim it on the computer you'll use during the call.</p>
+      <div class="row"><button id="claimBtn" type="button">Become the host</button></div>
+    </div>
+    <div class="card host" id="hostLobby" hidden>
+      <h3>You're the host</h3>
+      <p>When everyone is in, start the game. The windows appear in random order.</p>
+      <div class="row"><label for="secs">Seconds per window</label><select id="secs"><option>20</option><option selected>30</option><option>45</option><option>60</option></select></div>
+      <div class="row"><button id="startBtn" type="button">Start the game</button><button class="ghost" id="clearBtn" type="button">Remove everyone</button></div>
+      <p class="muted" id="startMsg" role="status"></p>
+      <div class="row"><button class="ghost dl" type="button">Download all photos</button></div>
+    </div>
+  </div>
+</section>
+
+<style>
+#play{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;padding-block:24px 44px;align-items:start}
+@media(max-width:860px){#play{grid-template-columns:minmax(0,1fr)}}
+#roundLbl{margin:0;font-weight:800;font-size:18px;color:var(--onbg)}
+.win{position:relative;padding:16px;border-radius:22px 22px 12px 12px;background:var(--goldg);box-shadow:inset 0 0 0 3px rgba(255,255,255,.45),0 24px 40px -20px #000;margin:58px 10px 0}
+.win img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#0b1d12;border-radius:8px;box-shadow:inset 0 0 0 3px #8f6a10}
+.win::after{content:"";position:absolute;left:-28px;right:-28px;bottom:-30px;height:24px;border-radius:14px;background:#fff;box-shadow:0 7px 0 #a3aab0,0 0 12px rgba(255,255,255,.6)}
+.wreath{position:absolute;left:50%;top:-62px;transform:translateX(-50%);width:92px;height:92px;filter:drop-shadow(0 4px 2px rgba(0,0,0,.35))}
+.ribbon{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);max-width:92%;background:var(--redg);color:#fff8e8;border:3px solid #f5cf55;padding:6px 22px;border-radius:999px;font:700 clamp(24px,4vw,34px)/1.15 "Mountains of Christmas",Georgia,serif;text-align:center;box-shadow:0 6px 16px rgba(0,0,0,.4)}
+.meter{height:22px;border-radius:999px;background:#fff;border:3px solid #f5cf55;overflow:hidden;margin:58px 10px 0}
+.meter i{display:block;height:100%;width:100%;background:repeating-linear-gradient(-45deg,#c8102e 0 12px,#fff 12px 24px);transition:width .25s linear}
+.clock{font:700 60px/1 "Mountains of Christmas",Georgia,serif;color:var(--red)}
+#play h2{font-size:34px;margin-top:6px}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-top:16px}
+.opts button{background:var(--silverg);color:#2b1510;border-color:#cfd4d8;border-radius:18px;min-height:56px;text-align:left;padding:10px 16px;overflow-wrap:anywhere}
+.opts button[aria-pressed=true]{background:var(--redg);color:#fff8e8;border-color:#f5cf55}
+.res{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:6px}
+.res li{display:flex;justify-content:space-between;gap:10px;background:var(--well);border-radius:12px;padding:8px 12px}
+.res li span:first-child{font-weight:700}
+.ok{color:var(--green);font-weight:800}.no{color:var(--red);font-weight:800}
+#revealBox h3{margin-top:20px;font-size:28px}
+</style>
+<section id="play" class="wrap view" hidden>
+  <div>
+    <p id="roundLbl"></p>
+    <div class="win">
+      <svg class="wreath" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="26" fill="none" stroke="#1d7a3f" stroke-width="14"/><circle cx="40" cy="40" r="26" fill="none" stroke="#2fa35a" stroke-width="6" stroke-dasharray="3 6"/><circle cx="19" cy="27" r="4" fill="#e0213f"/><circle cx="61" cy="27" r="4" fill="#e0213f"/><circle cx="58" cy="56" r="4" fill="#f0c33c"/><circle cx="22" cy="56" r="4" fill="#f0c33c"/><circle cx="40" cy="14" r="3.5" fill="#e0213f"/><path d="M40 64 l-14 12 l1 -18z M40 64 l14 12 l-1 -18z" fill="#c8102e"/><circle cx="40" cy="64" r="6" fill="#e0213f" stroke="#f5cf55" stroke-width="2"/></svg>
+      <img id="photo" alt="A view from someone's window">
+      <div class="ribbon" id="ribbon" hidden></div>
+    </div>
+    <div class="meter" id="meter"><i id="bar"></i></div>
+  </div>
+  <div class="card">
+    <div id="askBox">
+      <div class="clock" id="clock" aria-hidden="true"></div>
+      <h2 id="askTitle">Whose window is this?</h2>
+      <p class="muted" id="askHint"></p>
+      <div class="opts" id="opts"></div>
+      <p class="muted" id="voted" role="status"></p>
+    </div>
+    <div id="revealBox" hidden>
+      <h2 id="revTitle" aria-live="polite"></h2>
+      <ul class="res" id="guesses"></ul>
+      <h3>Scores</h3>
+      <ul class="res" id="scores"></ul>
+    </div>
+    <div class="row" id="hostPlay" hidden><button id="nextBtn" type="button">Next window</button><button class="ghost" id="closeBtn" type="button">Close voting now</button></div>
+  </div>
+</section>
+
+<style>
+#final{padding-block:30px 44px}
+#final .card{padding:28px}
+.champ{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.champ svg{width:92px;height:92px;flex:none;filter:drop-shadow(0 0 12px rgba(245,207,85,.8))}
+.champ p{margin:0;font-weight:800}
+#final h2{font-size:clamp(40px,6vw,60px)}
+.podium{display:grid;gap:12px;margin-top:24px}
+.pr{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 2.5em;gap:12px;align-items:center}
+.pr .n{font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pr .b{height:30px;border-radius:999px;background:var(--well);border:2px solid var(--line);overflow:hidden}
+.pr .b i{display:block;height:100%;background:var(--silverg);border-radius:999px}
+.pr.top .b i{background:var(--goldg)}
+.pr b{text-align:right;font:700 28px "Mountains of Christmas",Georgia,serif;color:var(--red)}
+@media(max-width:520px){.pr{grid-template-columns:minmax(0,7em) minmax(0,1fr) 2em}}
+footer p{color:var(--onbg);opacity:.9}
+</style>
+<section id="final" class="wrap view" hidden>
+  <div class="card">
+    <div class="champ">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="st" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff4b0"/><stop offset=".3" stop-color="#f5cf55"/><stop offset=".6" stop-color="#b8860b"/><stop offset="1" stop-color="#ffe58a"/></linearGradient></defs><path d="M32 4l8.2 17.6 19.3 2.3-14.2 13.2 3.8 19L32 46.6 14.9 56.1l3.8-19L4.5 23.9l19.3-2.3z" fill="url(#st)" stroke="#c8102e" stroke-width="3" stroke-linejoin="round"/></svg>
+      <div><p class="muted" id="champLbl">The sharpest eyes belong to</p><h2 id="winner"></h2></div>
+    </div>
+    <div class="podium" id="podium"></div>
+    <p class="muted" id="finalNote"></p>
+    <div class="row" id="hostFinal" hidden><button id="againBtn" type="button">Play again</button><button class="ghost dl" type="button">Download all photos</button><button class="ghost" id="clear2Btn" type="button">Remove everyone</button></div>
+  </div>
+</section>
+
+<footer class="wrap view"><p>Photos are kept in the game's Firebase database and are only used for the game. Anyone with the link can join, so share it only with the team. One point for every window you guess right.</p></footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

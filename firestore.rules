@@ -1,0 +1,64 @@
+rules_version = '2';
+
+// Whose window? — who may read and write what.
+// Everyone signs in anonymously. Each player writes only their own name, photo and votes.
+// Only the host (the uid in config/host) moves the game along or removes players.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+    function isHost() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/config/host)
+        && get(/databases/$(database)/documents/config/host).data.uid == request.auth.uid;
+    }
+    function isSelf(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    // The first person to click "Become the host" claims it. To change the host,
+    // delete this document in the Firebase console.
+    match /config/host {
+      allow read: if signedIn();
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['uid'])
+        && request.resource.data.uid == request.auth.uid;
+    }
+
+    match /game/state {
+      allow read: if signedIn();
+      allow write: if isHost();
+    }
+
+    match /players/{uid} {
+      allow read: if signedIn();
+      allow create, update: if isSelf(uid)
+        && request.resource.data.keys().hasOnly(['name', 'at'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() <= 30;
+      allow delete: if isSelf(uid) || isHost();
+    }
+
+    match /photos/{uid} {
+      allow read: if signedIn();
+      allow create, update: if isSelf(uid)
+        && request.resource.data.keys().hasOnly(['img', 'at'])
+        && request.resource.data.img is string
+        && request.resource.data.img.size() < 300000;
+      allow delete: if isSelf(uid) || isHost();
+    }
+
+    match /votes/{uid} {
+      allow read: if signedIn();
+      allow create, update: if isSelf(uid)
+        && request.resource.data.keys().hasOnly(['gameId', 'picks', 'at']);
+      allow delete: if isSelf(uid) || isHost();
+    }
+
+    // Used once per visit to line everyone's countdown up with the server clock.
+    match /clocks/{uid} {
+      allow read, write: if isSelf(uid);
+    }
+  }
+}
